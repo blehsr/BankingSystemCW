@@ -5,11 +5,12 @@
 package banking;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
 public class BankingSystem {
-    private List<Account> accounts;
+    private final List<Account> accounts;
     
     public BankingSystem() {
         this.accounts = new ArrayList<>();
@@ -18,20 +19,24 @@ public class BankingSystem {
     
 // this helps create the account
     
-    public void createAccount(String accNo, String name, double iniialBalance){
-        if (initialBalance < 0){
-            System.out.println("ERROR MESSAGE: balance can't be negative.");
-            return;
+    public boolean createAccount(String accNo, String name, double initialBalance) {
+        if (accNo == null || accNo.isBlank() || name == null || name.isBlank()) {
+            System.out.println("ERROR MESSAGE: account number and holder name are required.");
+            return false;
+        }
+        if (!Double.isFinite(initialBalance) || initialBalance < 0) {
+            System.out.println("ERROR MESSAGE: opening balance must be finite and non-negative.");
+            return false;
         }
         
         if (findAccount(accNo)!=null) {
             System.out.println("ERROR MESSAGE:this account already exists");
-            return;
+            return false;
         }
         
-        accounts.add(new Account(accNo, name, inititalBalance));
-        System.out.println("Account"+ accNo + "created");
-        
+        accounts.add(new Account(accNo, name, initialBalance));
+        System.out.println("Account " + accNo + " created");
+        return true;
     }
     
     
@@ -50,11 +55,20 @@ public class BankingSystem {
     // method to help find the acc
     
     public Account findAccount(String accNo){
-        for (Account acc : accounts){
-            if (acc.getAccountNumber().equals(accNo)) {
-                return acc;
-            }
+        int index = SearchSort.findAccountIndex(accounts, accNo);
+        return index < 0 ? null : accounts.get(index);
+    }
+
+    public boolean deleteAccount(String accNo) {
+        int index = SearchSort.findAccountIndex(accounts, accNo);
+        if (index < 0) {
+            return false;
         }
-        return null;
+        accounts.remove(index);
+        return true;
+    }
+
+    public List<Account> getAccounts() {
+        return Collections.unmodifiableList(new ArrayList<>(accounts));
     }
 }
