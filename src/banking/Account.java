@@ -29,6 +29,7 @@ public class Account {
         
         public String getAccountNumber() { return accountNumber; }
         public String getHolderName() { return holderName; }
+        public LocalDate getOpeningDate() { return openingDate; }
         public double getBalance() { return balance; }
         public ActivityQueue getActivities() { return activities; }
         
@@ -36,7 +37,7 @@ public class Account {
         // depositing logic
         
         public boolean deposit(double amount) {
-            if (amount <= 0){
+            if (!Double.isFinite(amount) || amount <= 0){
                 System.out.println("ERROR: the deposit you put in must be positive");
                 return false;
             }
@@ -48,7 +49,7 @@ public class Account {
       
         // withdrawing logic
         public boolean withdraw(double amount){
-            if (amount<=0) {
+            if (!Double.isFinite(amount) || amount<=0) {
                 System.out.println("ERROR: your withdrawl must be positive.");
                 return false;
                 
