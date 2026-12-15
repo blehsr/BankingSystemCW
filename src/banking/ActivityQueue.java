@@ -48,10 +48,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/**
- *
- * @author bless
- */
+
 public class ActivityQueue {
     private static final int CAPACITY = 4;
 
