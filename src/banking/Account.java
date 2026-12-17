@@ -12,7 +12,7 @@ public class Account {
         private String accountNumber;
         private String holderName;
         private LocalDate openingDate;
-        private double balance; // changed from float for more memory
+        private double balance; // double used instead for more precision
         private ActivityQueue activities;
         
         public Account(String accountNumber, String holderName, double openingBalance) {
@@ -50,7 +50,7 @@ public class Account {
         // withdrawing logic
         public boolean withdraw(double amount){
             if (!Double.isFinite(amount) || amount<=0) {
-                System.out.println("ERROR: your withdrawl must be positive.");
+                System.out.println("ERROR: your withdrawal must be positive.");
                 return false;
                 
             }
