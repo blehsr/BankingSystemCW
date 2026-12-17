@@ -102,7 +102,7 @@ public class BankingSystemUI {
         }
 
         List<Activity> activities = SearchSort.sortActivitiesByAmount(
-        account.getActivities().toList());
+                account.getActivities().toList());
         if (activities.isEmpty()) {
             System.out.println("No recent activities for this account.");
             return;

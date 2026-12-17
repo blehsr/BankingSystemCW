@@ -38,5 +38,44 @@ public class AccountIntegrationTest {
 
         System.out.println("Final queue size: "
                 + account.getActivities().size());
+        System.out.println("\n=== NEGATIVE OPENING BALANCE TEST ===");
+
+        BankingSystem bank = new BankingSystem();
+
+        bank.createAccount("1002", "Test Account", -100);
+
+        if (bank.findAccount("1002") == null) {
+        System.out.println("PASS: Invalid account was not created");
+        } else {
+        System.out.println("FAIL: Invalid account was created");
+        }
+        System.out.println("\n=== NON-FINITE AMOUNT TEST ===");
+
+        Account testAccount = new Account("1003", "Test", 500);
+
+        try {
+        testAccount.deposit(Double.NaN);
+        } catch (IllegalArgumentException e) {
+        System.out.println("Error handled: " + e.getMessage());
+        }
+
+        System.out.println("Balance after invalid deposit: £"
+        + testAccount.getBalance());
+    System.out.println("\n=== SEARCH AND SORT TEST ===");
+
+    bank.createAccount("2001", "Alice", 800);
+    bank.createAccount("2002", "Sarah", 200);
+    bank.createAccount("2003", "John", 500);
+
+    System.out.println("\nSearch result:");
+    System.out.println(bank.findAccount("2002"));
+
+    System.out.println("\nAccounts before sorting:");
+    bank.displayAllAccounts();
+
+    bank.sortAccountsByBalance();
+
+    System.out.println("\nAccounts after sorting:");
+    bank.displayAllAccounts(); 
     }
 }

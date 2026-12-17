@@ -16,13 +16,13 @@ public final class SearchSort {
         return -1;
     }
 
-    public static List<Activity> sortActivitiesNewestFirst(List<Activity> activities) {
+    public static List<Activity> sortActivitiesByAmount(List<Activity> activities) {
         List<Activity> sorted = new ArrayList<>(activities);
         for (int i = 1; i < sorted.size(); i++) {
             Activity current = sorted.get(i);
             int position = i - 1;
             while (position >= 0
-                    && sorted.get(position).getDate().isBefore(current.getDate())) {
+                    && sorted.get(position).getAmount() > current.getAmount()) {
                 sorted.set(position + 1, sorted.get(position));
                 position--;
             }
@@ -32,19 +32,6 @@ public final class SearchSort {
         
     }
         
-        public static List<Activity> sortActivitiesByAmount(List<Activity> activities) {
-    List<Activity> sorted = new ArrayList<>(activities);
-    for (int i = 1; i < sorted.size(); i++) {
-        Activity current = sorted.get(i);
-        int position = i - 1;
-        while (position >= 0
-                && sorted.get(position).getAmount() > current.getAmount()) {
-            sorted.set(position + 1, sorted.get(position));
-            position--;
-        }
-        sorted.set(position + 1, current);
-    }
-    return sorted;
-}
+
     }
 
