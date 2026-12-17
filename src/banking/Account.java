@@ -62,10 +62,12 @@ public class Account {
             activities.add(new Activity("withdraw", amount));
             return true;
     }
-    @Override
-    public String toString() {
-        return "Acc:"+ accountNumber + "| Name:" + holderName + " |Balance: £" + balance;
-    
-    }
+        @Override
+        public String toString() {
+        return "Acc:" + accountNumber
+            + " | Name:" + holderName
+            + " | Opening Date:" + openingDate
+            + " | Balance: £" + String.format("%.2f", balance);
+}
     
 }
