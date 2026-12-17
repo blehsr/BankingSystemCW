@@ -71,4 +71,9 @@ public class BankingSystem {
     public List<Account> getAccounts() {
         return Collections.unmodifiableList(new ArrayList<>(accounts));
     }
+    // Sort accounts by balance in ascending order
+    public void sortAccountsByBalance() {
+    accounts.sort((a, b) ->
+        Double.compare(a.getBalance(), b.getBalance()));
+ }
 }

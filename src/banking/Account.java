@@ -65,6 +65,7 @@ public class Account {
     @Override
     public String toString() {
         return "Acc:"+ accountNumber + "| Name:" + holderName + " |Balance: £" + balance;
+    
     }
     
 }
